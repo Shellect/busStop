@@ -1,54 +1,50 @@
 #pragma once
+
 #include <SFML/Graphics.hpp>
 #include <optional>
 #include <string>
-#include "Slider.h"
 
-class UI
-{
+#include "Simulation.h"
+
+class UI {
 public:
-    UI(sf::Font &font);
+    explicit UI(sf::Font& font);
 
-    void handleEvent(const sf::Event &event, const sf::RenderWindow &window);
-    void draw(sf::RenderWindow &window);
+    void handleEvent(const sf::Event& event, const sf::RenderWindow& window);
+    void draw(sf::RenderWindow& window);
 
-    // Геттеры состояния
     bool isTerminal() const { return terminalChecked_; }
     bool isRunPressed() const { return runPressed_; }
     void resetRunFlag() { runPressed_ = false; }
 
-    float morningPass() const { return sliderMorning_.value(); }
-    float dayPass() const { return sliderDay_.value(); }
-    float eveningPass() const { return sliderEvening_.value(); }
-
-    // Значения из полей ввода (строки)
-    const std::string &morningValue() const { return morning_; }
-    const std::string &dayValue() const { return day_; }
-    const std::string &eveningValue() const { return evening_; }
+    std::optional<SimParams> readParams() const;
+    void showResult(const SimResult& result);
+    void showMessage(const std::wstring& text);
+    void setRunning(bool running);
+    void setModelTime(double timeMin);
 
 private:
-    sf::Font &font_;
+    sf::Font& font_;
 
-     Slider sliderMorning_, sliderDay_, sliderEvening_;
-
-    // Панель
     sf::RectangleShape topPanel_;
-    sf::RectangleShape inputMorning_, inputDay_, inputEvening_;
+    sf::RectangleShape fields_[5];
     sf::RectangleShape checkbox_;
-    sf::RectangleShape checkMarkBox_;
+    sf::RectangleShape checkMark_;
     sf::RectangleShape runButton_;
 
-    // Тексты
-    sf::Text textMorning_, textDay_, textEvening_;
-    sf::Text textTerminal_, textRun_;
-    sf::Text valueMorning_, valueDay_, valueEvening_;
+    sf::Text labels_[5];
+    sf::Text values_[5];
+    sf::Text textTerminal_;
+    sf::Text textRun_;
+    sf::Text resultText_;
+    sf::Text dayPartText_;
 
-    // Состояние
-    std::string morning_, day_, evening_;
+    std::string texts_[5];
     bool terminalChecked_ = false;
     bool runPressed_ = false;
-    int activeField_ = -1; // 0 — утро, 1 — день, 2 — вечер
+    bool running_ = false;
+    int activeField_ = -1;
 
-    void updateTexts();
     void layout();
+    void updateFieldStrings();
 };

@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.16)
+cmake_minimum_required(VERSION 3.28)
 
 project(BusStop
     VERSION 1.0.0
@@ -43,7 +43,6 @@ FetchContent_MakeAvailable(SFML)
 add_executable(bus_stop
     ${SRC_DIR}/main.cpp
     ${SRC_DIR}/UI.cpp
-    ${SRC_DIR}/Slider.cpp
     ${SRC_DIR}/Scene.cpp
     ${SRC_DIR}/Simulation.cpp
 )
